@@ -27,6 +27,3 @@ normalisasi_latih_mean=0.0000, std=1.0000
 
 ## 3. Hasil Pengujian Otomatis (`pytest`)
 - `python -m pytest -q`: **`7 passed`** (termasuk `test_pisah_per_satuan_tidak_bocor` di `tests/test_inti.py`, serta `test_kodek_biner_bolak_balik`, `test_lampu_fisik_kebalikan_perintah`, `test_data_meja_blok_uji_terpisah`, dan `test_label_acak_tidak_lebih_baik_dari_tebakan` di `tests/test_t18.py`).
-
-## 4. Tautan Pull Request Protokol
-- PR `src/protokol/PROTOKOL.md` ke pembimbing: `<tempel URL Pull Request repo tim Anda di sini>`
