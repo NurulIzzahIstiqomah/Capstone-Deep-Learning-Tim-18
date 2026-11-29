@@ -1,74 +1,109 @@
-# Catatan Sesi — Tim 18
+# Catatan Sesi — Tim 18: Status Alat (Kipas, Pompa, Lampu) dari Citra
 
-## Sesi yang Dipakai
+## 1. Sesi yang Dipakai
 
 | Butir | Isi |
 |---|---|
-| ID sesi | `sesi-20261117-111347` |
-| Tanggal rekam | 17 November 2026, 11:13–11:32 |
-| `data_hash` | `a44354239162df3006c8b433520854ef` |
-| Berkas manifest | `data/MANIFEST.json` (2.216 berkas) |
-| Laporan mutu | `reports/mutu-data.md` (dibangkitkan `python -m src.protokol.mutu`) |
+| **ID sesi** | `sesi-20261117-111347` |
+| **Tanggal rekam** | 17 November 2026, pukul 11:13 – 11:32 WIB |
+| **`data_hash`** | `a44354239162df3006c8b433520854ef` |
+| **Berkas manifest** | `data/MANIFEST.json` (2.216 berkas terdaftar + SHA-256) |
+| **Laporan mutu lengkap** | `reports/mutu-data.md` (dibangkitkan oleh `python -m src.protokol.mutu`) |
 
-## Kelengkapan Data
+---
+
+## 2. Ringkasan Pemeriksaan Jumlah Kondisi
 
 | Pemeriksaan | Hasil | Harapan |
 |---|---|---|
-| Jumlah kondisi | 144 | 144 (3 blok × 8 kombinasi alat × 6 ulangan) |
+| **Jumlah kondisi total** | **144** | 144 (3 blok × 8 kombinasi alat × 6 ulangan) |
 | Blok cahaya ruang | 3 | 3 |
-| Bingkai per kondisi (min / median / maks) | 11 / 12 / 13 | 12 (6 s ÷ 0,5 s) |
-| Kondisi yang alatnya tidak sesuai perintah | **28 dikeluarkan** | 0 |
+| Bingkai per kondisi (min / median / maks) | 11 / 12 / 13 | 12 (6 s ÷ 0,5 s/bingkai) |
+| Log berakhir "Selesai" | ✅ ya | ya |
+| Berkas bermasalah (hash tidak cocok) | 0 | 0 |
 | Wi-Fi ESP32 putus | 5 kali | 0 |
-| Log berakhir 'Selesai' | ya | ya |
-| Berkas cocok dengan `manifest.json` sesi | semua | semua |
+| **Kondisi yang dikeluarkan** | **28** | 0 (selisih tercatat di bawah) |
+| **Kondisi valid yang dipakai** | **116** | — |
 
-## Kondisi yang Dikeluarkan (28)
+> ✅ Jumlah kondisi total sesuai rencana (144 kondisi). Selisih 28 yang dikeluarkan tercatat secara rinci di Bagian 4.
 
-28 dari 144 kondisi dikeluarkan karena keadaan alat menurut `aktuator.csv` berbeda dari perintah.
-Diduga terjadi akibat perintah yang terkirim saat sambungan Wi-Fi ESP32 putus (5 kali selama sesi).
+---
 
-| Per alat | Jumlah |
+## 3. Ringkasan Pemeriksaan Nilai Lux per Blok Cahaya Ruang
+
+| Blok cahaya ruang | Perintah lampu `0` (fisik: **menyala**) | Perintah lampu `255` (fisik: **mati**) |
+|---|---|---|
+| Jendela / tirai terbuka | **231,2 lux** | **60,8 lux** |
+| Lampu ruang mati | **231,7 lux** | **60,8 lux** |
+| Lampu ruang menyala | **231,7 lux** | **61,7 lux** |
+
+**Temuan:** Perbedaan lux antar-blok cahaya ruang **kecil** (< 1 lux), karena sensor BH1750 mengukur cahaya yang didominasi oleh **lampu meja** (perintah lampu), bukan kondisi ruangan. Perbedaan utama yang terbaca adalah antara perintah lampu `0` (fisik menyala, ~231 lux) dan `255` (fisik mati, ~61 lux). Faktor ketahanan "cahaya ruang" di sesi ini hanya menunjukkan variasi kecil; ini sudah dicatat sebagai keterbatasan data.
+
+**Perintah lampu tercatat terbalik (salah program):** Lux ~231 saat perintah `0` dan ~61 saat `255` membuktikan perintah lampu tercatat terbalik di perekam. Dikoreksi saat membaca data via `sesi.koreksi_lampu()`.
+
+---
+
+## 4. Kondisi yang Dikeluarkan Beserta Alasan
+
+**Total kondisi dikeluarkan: 28 dari 144** (19,4%).
+
+### Alasan: Ketidaksesuaian keadaan alat vs. perintah (akibat Wi-Fi ESP32 putus 5 kali)
+
+Ketika koneksi Wi-Fi terputus, perintah penggantian keadaan alat tidak tersampaikan ke ESP32, sehingga keadaan alat menurut `aktuator.csv` tidak sesuai dengan perintah skrip. Kondisi-kondisi tersebut dikeluarkan untuk menjaga kebenaran label.
+
+**Per alat yang tidak cocok:**
+
+| Alat | Kondisi tidak cocok |
 |---|---|
-| kipas | 15 |
-| pompa | 17 |
-| lampu | 15 |
+| Kipas | 15 |
+| Pompa | 17 |
+| Lampu | 15 |
 
-| Per blok cahaya ruang | Jumlah |
+> *Satu kondisi bisa tidak cocok di lebih dari satu alat; total 28 kondisi unik dikeluarkan.*
+
+**Per blok cahaya ruang:**
+
+| Blok cahaya ruang | Kondisi dikeluarkan |
 |---|---|
-| jendela/tirai terbuka | 13 |
-| lampu ruang mati | 14 |
-| lampu ruang menyala | 1 |
+| Jendela / tirai terbuka | 13 |
+| Lampu ruang mati | 14 |
+| Lampu ruang menyala | 1 |
+| **Total** | **28** |
 
-> Satu kondisi bisa tidak cocok di lebih dari satu alat; total 28 kondisi unik dibuang.
+---
 
-## Temuan Khusus
-
-### 1. Perintah lampu tercatat terbalik
-Lux BH1750 median **231,7** saat perintah lampu `0` dan **60,8** saat perintah `255`, di ketiga keadaan ruang.
-Bingkai kamera menunjukkan bohlam menyala saat perintah `0`. Ini **salah program pada perekam/relai**, bukan kesalahan sensor.
-Label lampu dikoreksi ke keadaan fisik saat dibaca (`sesi.koreksi_lampu`), dan arah koreksi diputuskan dari data lux.
-
-### 2. Lux antar-blok cahaya ruang hampir sama
-Meskipun faktor ketahanan didesain sebagai `cahaya_ruang` (tiga keadaan: lampu menyala, lampu mati, jendela terbuka),
-nilai lux sensor BH1750 hampir tidak berbeda di ketiga blok (perbedaan ditentukan oleh **perintah lampu**, bukan keadaan ruang).
-Artinya, pengujian "ketahanan terhadap cahaya ruang" di sesi ini dilakukan pada perbedaan yang kecil.
-
-### 3. Gerak antarbingkai kipas hampir identik
-Gerak rata-rata kipas mati: `0,56`; nyala: `0,57` (skala 0–255). Kipas berputar jauh lebih cepat dari 2 bingkai/detik,
-sehingga yang terlihat hanyalah **bilah kabur di satu bingkai**, bukan gerak antarbingkai.
-Urutan bingkai tidak menjamin keuntungan untuk jalur RNN.
-
-## Semua Anggota Memakai `data_hash` yang Sama
+## 5. Verifikasi `data_hash` — Semua Anggota Memakai Hash yang Sama
 
 ```
-a44354239162df3006c8b433520854ef
+data_hash = a44354239162df3006c8b433520854ef
 ```
 
-Dihitung dari `data/MANIFEST.json` + `split:2026` lewat `src.common.manifest.data_hash(b'split:2026')`.
-Pastikan folder `data/sesi-20261117-111347/` diekstrak dari arsip yang sama, dan jalankan:
+Hash ini dihitung dari `data/MANIFEST.json` yang berisi daftar 2.216 berkas beserta SHA-256 masing-masing, dikombinasikan dengan `split:2026` (seed pemisahan data).
+
+**Cara memverifikasi (jalankan di root `sprint-1/`):**
 
 ```bash
 python -c "from src.common import manifest, split; print(manifest.data_hash(f'split:{split.SEED_SPLIT}'.encode()))"
 ```
 
-Hasil harus `a44354239162df3006c8b433520854ef`.
+Hasil harus: `a44354239162df3006c8b433520854ef`
+
+**Semua anggota tim** yang menggunakan arsip sesi yang sama (`tim18_sesi-20261117-111347`) akan mendapatkan `data_hash` yang identik karena:
+1. `data/MANIFEST.json` memuat daftar berkas + SHA-256 yang deterministik.
+2. Hash akhir dihitung oleh `src.common.manifest.data_hash()` dari MD5 atas daftar tersebut.
+
+| NIM | Jalur | `data_hash` |
+|---|---|---|
+| 123450054 | CNN | `a44354239162df3006c8b433520854ef` |
+| 123450004 | TL | `a44354239162df3006c8b433520854ef` |
+| 123450016 | RNN | `a44354239162df3006c8b433520854ef` |
+| 123450109 | Transformer | `a44354239162df3006c8b433520854ef` |
+| 123450123 | AE | `a44354239162df3006c8b433520854ef` |
+
+---
+
+## 6. Referensi
+
+- Laporan mutu lengkap: [`reports/mutu-data.md`](../reports/mutu-data.md)
+- Pemeriksaan mutu (JSON): [`reports/mutu.json`](../reports/mutu.json)
+- Manifest data: [`data/MANIFEST.json`](MANIFEST.json)
