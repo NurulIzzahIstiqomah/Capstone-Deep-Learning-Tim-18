@@ -7,13 +7,9 @@ on:
         description: "Daftar seed (pisahkan spasi)"
         required: true
         default: "1"
-
 jobs:
   latih:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: sprint-1
 
     steps:
       - name: Checkout repo
@@ -47,6 +43,6 @@ jobs:
         with:
           name: hasil-primer-seed-${{ github.event.inputs.seeds }}
           path: |
-            sprint-1/reports/hasil_komparasi.md
-            sprint-1/results/*/metrics.json
-            sprint-1/results/*/tambahan.json
+            reports/hasil_komparasi.md
+            results/*/metrics.json
+            results/*/tambahan.json
