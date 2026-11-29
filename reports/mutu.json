@@ -1,0 +1,60 @@
+{
+  "n_kondisi": 144,
+  "n_blok": 3,
+  "bingkai_per_kondisi": [
+    11,
+    12,
+    13
+  ],
+  "log_selesai": true,
+  "mulai": "2026-11-17 11:13",
+  "selesai": "2026-11-17 11:32",
+  "berkas_bermasalah": 0,
+  "wifi_putus": 5,
+  "tak_cocok_per_alat": {
+    "kipas": 15,
+    "pompa": 17,
+    "lampu": 15
+  },
+  "n_dibuang": 28,
+  "dibuang_per_cahaya": {
+    "jendela/tirai terbuka": 13,
+    "lampu ruang mati": 14,
+    "lampu ruang menyala": 1
+  },
+  "lux": {
+    "jendela/tirai terbuka | perintah lampu 0": 231.2,
+    "jendela/tirai terbuka | perintah lampu 255": 60.8,
+    "lampu ruang mati | perintah lampu 0": 231.7,
+    "lampu ruang mati | perintah lampu 255": 60.8,
+    "lampu ruang menyala | perintah lampu 0": 231.7,
+    "lampu ruang menyala | perintah lampu 255": 61.7
+  },
+  "lux_perintah_255": 60.8,
+  "lux_perintah_0": 231.7,
+  "kecerahan_kipas": [
+    162.9,
+    146.0
+  ],
+  "gerak_kipas": [
+    0.56,
+    0.57
+  ],
+  "kecerahan_pompa": [
+    164.0,
+    144.1
+  ],
+  "gerak_pompa": [
+    0.525,
+    0.588
+  ],
+  "kecerahan_lampu": [
+    142.4,
+    166.6
+  ],
+  "gerak_lampu": [
+    0.581,
+    0.556
+  ],
+  "n_contoh": 460
+}
