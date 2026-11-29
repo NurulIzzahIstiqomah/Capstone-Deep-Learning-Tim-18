@@ -3,6 +3,9 @@
   "sesi": "sesi-20261117-111347",
   "berkas": [
     "data/sesi-20261117-111347/aktuator.csv",
+    "data/sesi-20261117-111347/daya.csv",
+    "data/sesi-20261117-111347/digital.csv",
+    "data/sesi-20261117-111347/imu.csv",
     "data/sesi-20261117-111347/kamera/f000001.jpg",
     "data/sesi-20261117-111347/kamera/f000002.jpg",
     "data/sesi-20261117-111347/kamera/f000003.jpg",
@@ -2212,10 +2215,15 @@
     "data/sesi-20261117-111347/kamera_index.csv",
     "data/sesi-20261117-111347/label.csv",
     "data/sesi-20261117-111347/lingkungan.csv",
+    "data/sesi-20261117-111347/log.txt",
+    "data/sesi-20261117-111347/manifest.json",
     "data/sesi-20261117-111347/rencana.yaml"
   ],
   "sha256": {
     "data/sesi-20261117-111347/aktuator.csv": "4a6393686ca51271de0463ee6132c7e509fcef4d79d72ac9e5edaad2dee7a512",
+    "data/sesi-20261117-111347/daya.csv": "57d1941d23d5bc96f142bea6cf11543f2ebca0842df8d99ed21e9ddd59711675",
+    "data/sesi-20261117-111347/digital.csv": "29a4113bb9b714ef297022123c0e24ef886428d81d39c7920c1f2d81e5ca25bd",
+    "data/sesi-20261117-111347/imu.csv": "76d69eea9d375bc92167fc72c094815f1b7c8c778860b7778be44b5f410a2dd5",
     "data/sesi-20261117-111347/kamera/f000001.jpg": "7d5ebd2268deda925aa649a622c4246664da329079426b73244a1c6b3982ff12",
     "data/sesi-20261117-111347/kamera/f000002.jpg": "071253298caba08c3f58b1500c8970395c0c9321b6176e00dbfaab54aa723ef5",
     "data/sesi-20261117-111347/kamera/f000003.jpg": "099c9f62d087473f430b39197669f81ada205cb11153246c9f228e14f6dacfad",
@@ -4425,7 +4433,9 @@
     "data/sesi-20261117-111347/kamera_index.csv": "a78afcf87cc6990a0cef2e5978ee70e46dbe89a6c72cd664c00c97ba15fda39e",
     "data/sesi-20261117-111347/label.csv": "8c040d7bb25d88860f4fb8609d84b019daa91d0b3e8772c53806dd7021d4a15c",
     "data/sesi-20261117-111347/lingkungan.csv": "f8638faf6ee7fcc49692128da426a94f9f59b96f1c5bdd129f84a1fdcad028a0",
+    "data/sesi-20261117-111347/log.txt": "aff2ea4c2fc366de65e9b935cab69fc0ed3c5f42389085683736f729bb415fae",
+    "data/sesi-20261117-111347/manifest.json": "44cc1e489bdd9445147c24aff6acfb482999a5b0a422d30eb5db9ef59ac07e38",
     "data/sesi-20261117-111347/rencana.yaml": "a3b0dccda5c68949a51ba02555697c48ae2594b8c6fc7cc00a57aa37394a0c84"
   },
-  "catatan": "2211 berkas dari sesi-20261117-111347; ekstrak arsip sesi ke data/sesi-20261117-111347/ (perekam 1.13, dibuat 2026-11-17T11:32:10.911)"
+  "catatan": "2216 berkas dari sesi-20261117-111347; 144 kondisi, 3 blok"
 }
