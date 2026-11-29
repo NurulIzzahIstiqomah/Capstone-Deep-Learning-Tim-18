@@ -1,0 +1,52 @@
+name: Latih Model (Data Primer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: "Daftar seed (pisahkan spasi)"
+        required: true
+        default: "1"
+
+jobs:
+  latih:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sprint-1
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependensi
+        run: pip install -r requirements.txt
+
+      - name: Download dan ekstrak data primer dari GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download data-primer-v1 \
+            --repo "${{ github.repository }}" \
+            --pattern "data-primer-t18.zip" \
+            --dir .
+          unzip -q -o data-primer-t18.zip -d .
+          rm -f data-primer-t18.zip
+
+      - name: Jalankan run_all.py pada data primer
+        run: python run_all.py --seeds ${{ github.event.inputs.seeds }} --tanpa-baseline
+
+      - name: Upload hasil pelatihan
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-primer-seed-${{ github.event.inputs.seeds }}
+          path: |
+            sprint-1/reports/hasil_komparasi.md
+            sprint-1/results/*/metrics.json
+            sprint-1/results/*/tambahan.json
