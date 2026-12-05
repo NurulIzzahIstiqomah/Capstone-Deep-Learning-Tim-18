@@ -1,0 +1,11 @@
+{
+  "jalur": "non-dl",
+  "seed": 1,
+  "fitur": "histogram warna (24) + kisi kecerahan (16) + HOG (32) + gerak (16) = 88",
+  "val_f1_alat": 0.9464,
+  "val_f1_rinci": {
+    "kipas": 0.9412,
+    "pompa": 0.898,
+    "lampu": 1.0
+  }
+}
