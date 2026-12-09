@@ -1,9 +1,11 @@
 # Hasil komparasi (dibangkitkan run_all.py)
 
-| NIM | Model | seed | val_acc | val_macro_f1 | test_acc | durasi (s) | perangkat |
-|---|---|---|---|---|---|---|---|
-| 123450004 | tl | 1 | 0.9780 | 0.9776 | nan | 24 | cpu laptop |
-| 123450016 | rnn | 1 | 0.4945 | 0.3554 | nan | 93 | cpu laptop |
-| 123450054 | cnn | 1 | 0.9780 | 0.9776 | nan | 55 | cpu laptop |
-| 123450109 | trf | 1 | 0.4396 | 0.3008 | nan | 90 | cpu laptop |
-| 123450123 | ae | 1 | 0.2637 | 0.1045 | nan | 25 | cpu laptop |
+| Folder | Model | seed | val_acc | val_macro_f1 | F1 per alat (rerata) | parameter | latensi (ms) | durasi (s) |
+|---|---|---|---|---|---|---|---|---|
+| baseline | baseline | 1 | 0.2198 | 0.1002 | — | — | — | 2 |
+| non-dl | non-dl-rf | 1 | 0.8571 | 0.8576 | 0.9464 | — | — | 2 |
+| 123450004 | tl | 1 | 0.9780 | 0.9776 | 0.9928 | 1520970 | 5.33 | 24 |
+| 123450016 | rnn | 1 | 0.4945 | 0.3554 | 0.8298 | 57171 | 3.21 | 93 |
+| 123450054 | cnn | 1 | 0.9780 | 0.9776 | 0.9926 | 244163 | 2.75 | 55 |
+| 123450109 | trf | 1 | 0.4396 | 0.3008 | 0.8318 | 398211 | 2.12 | 90 |
+| 123450123 | ae | 1 | 0.2637 | 0.1045 | 0.7506 | 42947 | 0.61 | 25 |
