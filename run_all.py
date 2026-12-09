@@ -64,9 +64,9 @@ def main() -> None:
             jalankan(perintah)
             per_seed.setdefault(nama, []).append(baca(nama))
 
-    # semua folder yang punya hasil (termasuk yang tidak dijalankan kali ini)
+    # semua folder yang punya hasil primer (abaikan arsip *_simulasi)
     for d in sorted((AKAR / "results").iterdir()):
-        if d.is_dir() and (d / "metrics.json").exists() and d.name not in per_seed:
+        if d.is_dir() and not d.name.endswith("_simulasi") and (d / "metrics.json").exists() and d.name not in per_seed:
             per_seed[d.name] = [baca(d.name)]
 
     kunci, label = getattr(data, "METRIK_TIM", ("val_mae", "val_MAE"))
