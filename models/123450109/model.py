@@ -1,36 +1,46 @@
-"""Jalur Transformer anggota NIM 123450109: Vision Transformer (ViT) kecil.
+﻿"""Jalur Transformer anggota NIM 123450109: ConvStem Vision Transformer (ViT) kecil.
 
-Masukan [N, 12, 96, 96] dipotong menjadi patch 8x8 -> 144 token, diproyeksikan ke d=96,
-ditambah token [CLS] dan embedding posisi, lalu diproses 4 lapis TransformerEncoder pre-norm.
+Perbaikan Sprint 2: mengganti proyeksi patch linear tunggal dengan stem konvolusional 3 lapis
+(12 -> 32 -> 64 -> 64, stride 2 per lapis -> 12x12 = 144 token) agar bias spasial lokal
+tertangkap pada dataset ukuran kecil sebelum masuk TransformerEncoder pre-norm 3 lapis.
 """
 from __future__ import annotations
 
 HIPER = {
-    "epoch": 40,
+    "epoch": 60,
     "lr": 1e-3,
     "batch": 32,
-    "wd": 5e-2,
-    "d": 96,
-    "lapis": 4,
+    "wd": 1e-2,
+    "d": 64,
+    "lapis": 3,
     "kepala": 4,
-    "ffn": 192,
-    "dropout": 0.1,
-    "tambalan": 8,
-    "maks_token": 256,
+    "ffn": 128,
+    "dropout": 0.15,
+    "maks_token": 144,
 }
 
 
 def buat(n_keluaran: int, n_kanal: int = 12):
-    """Bangun arsitektur ViT kecil untuk masukan multi-kanal."""
+    """Bangun arsitektur ConvStem-ViT kecil untuk masukan multi-kanal."""
     import torch
     import torch.nn as nn
 
     h = HIPER
 
-    class ViT(nn.Module):
+    class ViTStem(nn.Module):
         def __init__(self) -> None:
             super().__init__()
-            self.proj = nn.Conv2d(n_kanal, h["d"], h["tambalan"], stride=h["tambalan"])
+            self.stem = nn.Sequential(
+                nn.Conv2d(n_kanal, 32, 3, stride=2, padding=1, bias=False),
+                nn.BatchNorm2d(32),
+                nn.ReLU(),
+                nn.Conv2d(32, 64, 3, stride=2, padding=1, bias=False),
+                nn.BatchNorm2d(64),
+                nn.ReLU(),
+                nn.Conv2d(64, h["d"], 3, stride=2, padding=1, bias=False),
+                nn.BatchNorm2d(h["d"]),
+                nn.ReLU(),
+            )
             self.cls = nn.Parameter(torch.zeros(1, 1, h["d"]))
             self.pos = nn.Parameter(torch.zeros(1, h["maks_token"] + 1, h["d"]))
             nn.init.trunc_normal_(self.pos, std=0.02)
@@ -47,15 +57,15 @@ def buat(n_keluaran: int, n_kanal: int = 12):
             self.kepala = nn.Linear(h["d"], n_keluaran)
 
         def forward(self, x):
-            x = self.proj(x).flatten(2).transpose(1, 2)
+            x = self.stem(x).flatten(2).transpose(1, 2)
             x = torch.cat([self.cls.expand(len(x), -1, -1), x], 1) + self.pos[:, : x.shape[1] + 1]
             return self.kepala(self.norm(self.enc(x)[:, 0]))
 
-    return ViT()
+    return ViTStem()
 
 
 def jalankan(Xtr, ytr, Xva, yva, Xte, *, seed, latih, cetak="", keluaran=None, kodek=None):
-    """Latih model ViT pada data latih dan evaluasi pada validasi tiap epoch."""
+    """Latih model ConvStem-ViT pada data latih dan evaluasi pada validasi tiap epoch."""
     n_keluaran = keluaran or int(ytr.max()) + 1
     model = buat(n_keluaran, Xtr.shape[1])
     info = latih.latih(
