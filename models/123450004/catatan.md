@@ -1,22 +1,27 @@
-﻿# Catatan Model 123450004 — Jalur TL MobileNetV3-Small (Sprint 2)
+﻿# Catatan Pembanding Non-DL (Histogram Warna + HOG + Random Forest) — Sprint 2
 
-## 1. Ablation & Perbandingan ONNX ke CNN (`seed 1`, data primer `n_val = 91`)
+## 1. Ablation Fitur & Koreksi Lampu (seed 1, data primer `n_val = 91`)
 
-| Varian | Pengaturan | `val_acc` | `val_macro_f1` | `val_f1_alat` | F1 Kipas | F1 Pompa | F1 Lampu | Parameter | Ukuran / Latensi ONNX |
-|---|---|---|---|---|---|---|---|---|---|
-| `L0` | Sebelum `koreksi_lampu` (perintah terbalik) | 0.9670* | 0.9643* | 0.9891* | 0.9778 | 0.9895 | **0.0000** *(fisik)* | 1.520.970 | — |
-| **`M1` / `F0` (akhir)** | **TL MobileNetV3 4 bingkai + `koreksi_lampu`** | **0.9780** | **0.9776** | **0.9928** | **0.9888** | **0.9895** | **1.0000** | **1.520.970** | **6.282,9 KB / 2,10 ms** *(PyTorch 15,99 ms)* |
-| `F1` | TL MobileNetV3 1 bingkai terakhir | 0.9780 | 0.9776 | 0.9926 | 0.9778 | 1.0000 | 1.0000 | 1.520.931 | PyTorch 12,21 ms |
-| `M0` (pembanding) | CNN kecil (`123450054`, 4 bingkai) | 0.9780 | 0.9776 | 0.9926 | 0.9778 | 1.0000 | 1.0000 | 244.163 | **976,2 KB / 1,82 ms** *(PyTorch 4,78 ms)* |
+| Varian | Fitur | `val_acc` | `val_macro_f1` | `val_f1_alat` | F1 Kipas | F1 Pompa | F1 Lampu | Keterangan |
+|---|---|---|---|---|---|---|---|---|
+| `N0` | Warna (24) + HOG (32) = 56 | 0.8352 | 0.8330 | 0.9456 | 0.9655 | 0.8713 | 1.0000 | Tanpa kisi & gerak |
+| `N0b` | Warna + kisi (16) + HOG = 72 | 0.7692 | 0.7618 | 0.9189 | 0.9412 | 0.8155 | 1.0000 | Tanpa fitur gerak |
+| **`N1` (akhir)** | **Warna + kisi + HOG + gerak = 88** | **0.8571** | **0.8576** | **0.9464** | **0.9412** | **0.8980** | **1.0000** | **Terbaik (dipilih 3 seed)** |
+| `L0` (mentah) | N1 sebelum `koreksi_lampu` | 0.8571* | 0.8576* | 0.9464* | 0.9412 | 0.8980 | **0.0000** *(fisik)* | Salah visual (terbalik) |
 
-**Kesimpulan ablation:** TL (`0,9928`) hampir identik dengan CNN (`0,9926`), tetapi model ONNX TL berukuran **6,4× lebih besar** (`6.282,9 KB` vs `976,2 KB`) dan lebih lambat (`2,10 ms` vs `1,82 ms`), sehingga CNN lebih layak dipilih untuk purwarupa B-min.
+> *\*`L0` mendapat 1,00 terhadap perintah mentah yang terbalik, namun terhadap keadaan fisik visual bohlam mendapat `F1 lampu = 0,0000` (`val_acc fisik = 0,0000`).*
+
+**Kesimpulan ablation:** Penambahan fitur gerak (`N1`) menaikkan F1 pompa (`0,8713 → 0,8980`) dan ketepatan utuh (`0,8352 → 0,8571`), sementara koreksi lampu ke keadaan fisik (`L1`) wajib agar prediksi sesuai kondisi visual.
 
 ## 2. Konfigurasi Akhir — Tiga Seed (`1, 2, 3`)
 
-| Metrik | Seed 1 | Seed 2 | Seed 3 | Rerata ± Simpangan Baku |
+| Model | Seed 1 | Seed 2 | Seed 3 | Rerata ± Simpangan Baku |
 |---|---|---|---|---|
-| `val_acc` | 0.9780 | 0.9670 | 0.9890 | **`0.9780 ± 0.0110`** |
-| `val_macro_f1` | 0.9776 | 0.9643 | 0.9867 | **`0.9762 ± 0.0113`** |
-| `val_f1_alat` | 0.9928 | 0.9891 | 0.9963 | **`0.9927 ± 0.0036`** |
+| **Non-DL (`N1`, RF 300 pohon)** — `val_acc` | 0.8571 | 0.8462 | 0.8571 | **`0.8535 ± 0.0063`** |
+| **Non-DL (`N1`, RF 300 pohon)** — `val_macro_f1` | 0.8576 | 0.8454 | 0.8554 | **`0.8528 ± 0.0065`** |
+| **Non-DL (`N1`, RF 300 pohon)** — `val_f1_alat` | 0.9464 | 0.9357 | 0.9387 | **`0.9403 ± 0.0055`** |
+| Baseline Starter (`src.common.baseline`) — `val_acc` | 0.2198 | 0.4505 | 0.3956 | `0.3553 ± 0.1205` |
+| Baseline Starter (`src.common.baseline`) — `val_f1_alat` | 0.6951 | 0.8331 | 0.6835 | `0.7372 ± 0.0832` |
 
-- `data_hash`: `a44354239162df3006c8b433520854ef`; `--final` tidak dijalankan (`n_test = 0`).
+- `data_hash`: `a44354239162df3006c8b433520854ef`; `--final` (data uji) tidak dijalankan.
+- Angka `val_f1_alat = 0,9403 ± 0,0055` (`val_acc = 0,8535 ± 0,0063`) menjadi **batas bawah** pembanding yang harus dilampaui jalur DL.
