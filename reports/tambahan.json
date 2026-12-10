@@ -1,0 +1,82 @@
+{
+  "jalur": "tl",
+  "seed": 3,
+  "hiper": {
+    "epoch": 10,
+    "lr": 0.0005,
+    "batch": 32,
+    "wd": 0.0001,
+    "ukuran": 128
+  },
+  "parameter": 1520970,
+  "latensi_ms": 7.12,
+  "val_f1_alat": 0.9963,
+  "val_f1_rinci": {
+    "kipas": 0.9888,
+    "pompa": 1.0,
+    "lampu": 1.0
+  },
+  "riwayat": [
+    {
+      "epoch": 1,
+      "loss": 0.4316,
+      "val_f1": 0.4338,
+      "val_acc": 0.0989
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1353,
+      "val_f1": 0.6161,
+      "val_acc": 0.2857
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0473,
+      "val_f1": 0.7864,
+      "val_acc": 0.5714
+    },
+    {
+      "epoch": 4,
+      "loss": 0.016,
+      "val_f1": 0.8381,
+      "val_acc": 0.4835
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0092,
+      "val_f1": 0.9717,
+      "val_acc": 0.9121
+    },
+    {
+      "epoch": 6,
+      "loss": 0.0113,
+      "val_f1": 0.9927,
+      "val_acc": 0.978
+    },
+    {
+      "epoch": 7,
+      "loss": 0.0095,
+      "val_f1": 0.9963,
+      "val_acc": 0.989
+    },
+    {
+      "epoch": 8,
+      "loss": 0.0046,
+      "val_f1": 0.9888,
+      "val_acc": 0.967
+    },
+    {
+      "epoch": 9,
+      "loss": 0.0052,
+      "val_f1": 0.9888,
+      "val_acc": 0.967
+    },
+    {
+      "epoch": 10,
+      "loss": 0.0027,
+      "val_f1": 0.9888,
+      "val_acc": 0.967
+    }
+  ],
+  "epoch_terbaik": 7
+}
