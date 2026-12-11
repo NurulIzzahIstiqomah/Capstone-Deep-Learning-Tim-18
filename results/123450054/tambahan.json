@@ -1,6 +1,6 @@
 {
   "jalur": "cnn",
-  "seed": 1,
+  "seed": 3,
   "hiper": {
     "epoch": 25,
     "lr": 0.002,
@@ -9,164 +9,164 @@
     "dropout": 0.2
   },
   "parameter": 244163,
-  "latensi_ms": 2.75,
-  "val_f1_alat": 0.9926,
+  "latensi_ms": 4.46,
+  "val_f1_alat": 0.9892,
   "val_f1_rinci": {
     "kipas": 0.9778,
     "pompa": 1.0,
-    "lampu": 1.0
+    "lampu": 0.9897
   },
   "riwayat": [
     {
       "epoch": 1,
-      "loss": 0.5497,
-      "val_f1": 0.4302,
-      "val_acc": 0.1758
+      "loss": 0.5309,
+      "val_f1": 0.2302,
+      "val_acc": 0.1648
     },
     {
       "epoch": 2,
-      "loss": 0.4352,
-      "val_f1": 0.5326,
-      "val_acc": 0.3077
+      "loss": 0.4274,
+      "val_f1": 0.3333,
+      "val_acc": 0.2527
     },
     {
       "epoch": 3,
-      "loss": 0.3811,
-      "val_f1": 0.7485,
-      "val_acc": 0.2198
-    },
-    {
-      "epoch": 4,
-      "loss": 0.3456,
+      "loss": 0.3669,
       "val_f1": 0.7777,
       "val_acc": 0.2637
     },
     {
+      "epoch": 4,
+      "loss": 0.3305,
+      "val_f1": 0.705,
+      "val_acc": 0.3956
+    },
+    {
       "epoch": 5,
-      "loss": 0.3061,
-      "val_f1": 0.8508,
-      "val_acc": 0.4066
+      "loss": 0.2936,
+      "val_f1": 0.7793,
+      "val_acc": 0.2747
     },
     {
       "epoch": 6,
-      "loss": 0.2708,
-      "val_f1": 0.8792,
-      "val_acc": 0.4945
+      "loss": 0.247,
+      "val_f1": 0.7793,
+      "val_acc": 0.2747
     },
     {
       "epoch": 7,
-      "loss": 0.2365,
-      "val_f1": 0.8863,
-      "val_acc": 0.5055
+      "loss": 0.2057,
+      "val_f1": 0.781,
+      "val_acc": 0.2747
     },
     {
       "epoch": 8,
-      "loss": 0.2215,
-      "val_f1": 0.5703,
-      "val_acc": 0.1429
+      "loss": 0.168,
+      "val_f1": 0.8111,
+      "val_acc": 0.3516
     },
     {
       "epoch": 9,
-      "loss": 0.1945,
-      "val_f1": 0.5604,
-      "val_acc": 0.2527
-    },
-    {
-      "epoch": 10,
-      "loss": 0.1454,
-      "val_f1": 0.8863,
-      "val_acc": 0.5055
-    },
-    {
-      "epoch": 11,
-      "loss": 0.1023,
-      "val_f1": 0.9195,
-      "val_acc": 0.6923
-    },
-    {
-      "epoch": 12,
-      "loss": 0.0865,
+      "loss": 0.1361,
       "val_f1": 0.9855,
       "val_acc": 0.956
     },
     {
+      "epoch": 10,
+      "loss": 0.1,
+      "val_f1": 0.9257,
+      "val_acc": 0.8132
+    },
+    {
+      "epoch": 11,
+      "loss": 0.0828,
+      "val_f1": 0.9855,
+      "val_acc": 0.956
+    },
+    {
+      "epoch": 12,
+      "loss": 0.0806,
+      "val_f1": 0.9892,
+      "val_acc": 0.967
+    },
+    {
       "epoch": 13,
-      "loss": 0.0719,
+      "loss": 0.074,
       "val_f1": 0.989,
       "val_acc": 0.967
     },
     {
       "epoch": 14,
-      "loss": 0.0608,
-      "val_f1": 0.9926,
-      "val_acc": 0.978
+      "loss": 0.0602,
+      "val_f1": 0.9263,
+      "val_acc": 0.7253
     },
     {
       "epoch": 15,
-      "loss": 0.0547,
-      "val_f1": 0.989,
+      "loss": 0.0593,
+      "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 16,
-      "loss": 0.0548,
-      "val_f1": 0.989,
-      "val_acc": 0.967
+      "loss": 0.0512,
+      "val_f1": 0.9855,
+      "val_acc": 0.956
     },
     {
       "epoch": 17,
       "loss": 0.0486,
-      "val_f1": 0.9888,
-      "val_acc": 0.967
+      "val_f1": 0.9855,
+      "val_acc": 0.956
     },
     {
       "epoch": 18,
-      "loss": 0.042,
-      "val_f1": 0.9888,
+      "loss": 0.0444,
+      "val_f1": 0.989,
       "val_acc": 0.967
     },
     {
       "epoch": 19,
-      "loss": 0.0351,
+      "loss": 0.0419,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 20,
-      "loss": 0.0376,
+      "loss": 0.0411,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 21,
-      "loss": 0.0346,
+      "loss": 0.0385,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 22,
-      "loss": 0.0396,
+      "loss": 0.0355,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 23,
-      "loss": 0.0347,
+      "loss": 0.0336,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 24,
-      "loss": 0.0357,
+      "loss": 0.0368,
       "val_f1": 0.9888,
       "val_acc": 0.967
     },
     {
       "epoch": 25,
-      "loss": 0.0366,
+      "loss": 0.0321,
       "val_f1": 0.9888,
       "val_acc": 0.967
     }
   ],
-  "epoch_terbaik": 14
+  "epoch_terbaik": 12
 }
