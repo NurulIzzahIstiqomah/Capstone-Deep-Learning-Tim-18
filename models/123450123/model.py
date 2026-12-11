@@ -1,4 +1,4 @@
-"""Jalur AE anggota NIM 123450123: Autoencoder konvolusional + kepala klasifikasi.
+﻿"""Jalur AE anggota NIM 123450123: Autoencoder konvolusional + kepala klasifikasi.
 
 Tahap 1: Encoder (12 -> 32 -> 64 -> 32) dan decoder dilatih dengan MSE rekonstruksi.
 Tahap 2: Encoder dibekukan (termasuk BatchNorm dalam mode eval), lalu kepala linear
@@ -6,7 +6,7 @@ dilatih untuk memprediksi keluaran multi-label.
 """
 from __future__ import annotations
 
-HIPER = {"epoch_ae": 25, "lr_ae": 2e-3, "epoch": 30, "lr": 2e-3, "batch": 32, "wd": 1e-4, "laten": 32}
+HIPER = {"epoch_ae": 30, "lr_ae": 2e-3, "epoch": 50, "lr": 2e-3, "batch": 32, "wd": 1e-4, "laten": 32, "pool_grid": 2}
 
 
 def _ae(c: int = 12):
@@ -71,9 +71,9 @@ def jalankan(Xtr, ytr, Xva, yva, Xte, *, seed, latih, cetak="", keluaran=None, k
     n_keluaran = keluaran or int(ytr.max()) + 1
     inti = nn.Sequential(
         enc,
-        nn.AdaptiveAvgPool2d(1),
+        nn.AdaptiveAvgPool2d(HIPER["pool_grid"]),
         nn.Flatten(),
-        nn.Linear(HIPER["laten"], 64),
+        nn.Linear(HIPER["laten"] * HIPER["pool_grid"] * HIPER["pool_grid"], 64),
         nn.ReLU(),
         nn.Dropout(0.2),
         nn.Linear(64, n_keluaran),
@@ -109,3 +109,4 @@ def jalankan(Xtr, ytr, Xva, yva, Xte, *, seed, latih, cetak="", keluaran=None, k
     )
     info["riwayat_ae"] = riwayat
     return model, info
+
