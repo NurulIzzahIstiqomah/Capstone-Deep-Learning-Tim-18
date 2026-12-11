@@ -14,8 +14,20 @@ import numpy as np
 from src.common import manifest
 from src.protokol import data
 
-NAMA = {"baseline": "baseline starter", "contoh-cnn": "CNN", "contoh-tl": "TL", "contoh-rnn": "CNN-LSTM",
-        "contoh-trf": "Transformer", "contoh-ae": "AE", "non-dl": "non-DL"}
+NAMA = {
+    "baseline": "baseline starter",
+    "123450004": "TL (MobileNetV3)",
+    "123450016": "RNN (CNN-GRU)",
+    "123450054": "CNN",
+    "123450109": "Transformer",
+    "123450123": "AE",
+    "contoh-cnn": "CNN",
+    "contoh-tl": "TL",
+    "contoh-rnn": "CNN-LSTM",
+    "contoh-trf": "Transformer",
+    "contoh-ae": "AE",
+    "non-dl": "non-DL",
+}
 
 
 def _ringkas(y: np.ndarray, p: np.ndarray, cahaya: np.ndarray) -> dict:
@@ -32,8 +44,10 @@ def main() -> None:
     mayor = data.KODEK.gabung((data.KODEK.pisah(c["y"][b["latih"]]).mean(0) >= 0.5).astype(np.int64)[None].repeat(len(y), 0))
     hasil = {"penebak mayoritas": _ringkas(y, mayor, cahaya)}
     for d in sorted((akar / "results").iterdir()):
-        if (d / "pred_val.npy").exists():
-            hasil[d.name] = _ringkas(y, np.load(d / "pred_val.npy").astype(np.int64).ravel(), cahaya)
+        if d.is_dir() and not d.name.endswith("_simulasi") and (d / "pred_val.npy").exists():
+            p = np.load(d / "pred_val.npy").astype(np.int64).ravel()
+            if len(p) == len(y):
+                hasil[d.name] = _ringkas(y, p, cahaya)
     kol = list(hasil)
     baris = ["# Analisis validasi (seed 1)", "",
              f"Validasi = ulangan {b['ulangan_val']} di blok latih ({len(y)} contoh × 4 bingkai). Label lampu = keadaan fisik.", "",
