@@ -1,0 +1,106 @@
+{
+  "penebak mayoritas": {
+    "f1": {
+      "kipas": 0.6519,
+      "pompa": 0.0,
+      "lampu": 0.6906
+    },
+    "utuh": 0.132,
+    "f1_rata": 0.448,
+    "per_cahaya": {
+      "lampu ruang mati": 0.479,
+      "lampu ruang menyala": 0.429
+    }
+  },
+  "123450004": {
+    "f1": {
+      "kipas": 0.9888,
+      "pompa": 1.0,
+      "lampu": 1.0
+    },
+    "utuh": 0.989,
+    "f1_rata": 0.996,
+    "per_cahaya": {
+      "lampu ruang mati": 1.0,
+      "lampu ruang menyala": 0.994
+    }
+  },
+  "123450016": {
+    "f1": {
+      "kipas": 0.9778,
+      "pompa": 1.0,
+      "lampu": 1.0
+    },
+    "utuh": 0.978,
+    "f1_rata": 0.993,
+    "per_cahaya": {
+      "lampu ruang mati": 1.0,
+      "lampu ruang menyala": 0.989
+    }
+  },
+  "123450054": {
+    "f1": {
+      "kipas": 0.9778,
+      "pompa": 1.0,
+      "lampu": 0.9897
+    },
+    "utuh": 0.967,
+    "f1_rata": 0.989,
+    "per_cahaya": {
+      "lampu ruang mati": 1.0,
+      "lampu ruang menyala": 0.983
+    }
+  },
+  "123450109": {
+    "f1": {
+      "kipas": 0.9778,
+      "pompa": 1.0,
+      "lampu": 1.0
+    },
+    "utuh": 0.978,
+    "f1_rata": 0.993,
+    "per_cahaya": {
+      "lampu ruang mati": 1.0,
+      "lampu ruang menyala": 0.989
+    }
+  },
+  "123450123": {
+    "f1": {
+      "kipas": 0.8119,
+      "pompa": 0.5227,
+      "lampu": 1.0
+    },
+    "utuh": 0.396,
+    "f1_rata": 0.778,
+    "per_cahaya": {
+      "lampu ruang mati": 0.856,
+      "lampu ruang menyala": 0.746
+    }
+  },
+  "baseline": {
+    "f1": {
+      "kipas": 0.6308,
+      "pompa": 0.4545,
+      "lampu": 1.0
+    },
+    "utuh": 0.22,
+    "f1_rata": 0.695,
+    "per_cahaya": {
+      "lampu ruang mati": 0.639,
+      "lampu ruang menyala": 0.727
+    }
+  },
+  "non-dl": {
+    "f1": {
+      "kipas": 0.9412,
+      "pompa": 0.875,
+      "lampu": 1.0
+    },
+    "utuh": 0.857,
+    "f1_rata": 0.939,
+    "per_cahaya": {
+      "lampu ruang mati": 0.963,
+      "lampu ruang menyala": 0.924
+    }
+  }
+}
